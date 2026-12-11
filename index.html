@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Download starter bundles or copy install tags straight into your project.">
+  <title>Starial nav by Anish Gharami</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --line: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --code: #0f172a;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px -4px rgba(15, 23, 42, .05);
+      --container: 920px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font: inherit; cursor: pointer; }
+
+    :is(a, button, textarea):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .top-note {
+      color: var(--subtle);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    main {
+      flex: 1 0 auto;
+      padding: 48px 0 64px;
+    }
+
+    main > section + section {
+      margin-top: 36px;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+    }
+
+    .intro { max-width: 620px; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 4.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+
+    .intro-copy {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -.01em;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filters[hidden] { display: none; }
+
+    .filter {
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .filter:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .filter[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .count {
+      color: var(--subtle);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid.is-single {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-main {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 22px 24px 14px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -.015em;
+    }
+
+    .description {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      padding: 4px 10px;
+      border: 1px solid var(--accent-border);
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .bundle-files {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 0 24px 20px;
+    }
+
+    .bundle-label {
+      color: var(--subtle);
+      font-size: 12px;
+      font-weight: 500;
+      margin-right: 4px;
+    }
+
+    .file-chip {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font: 12px/1.4 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    pre {
+      max-height: 180px;
+      overflow: auto;
+      margin: 0;
+      padding: 14px 24px;
+      background: var(--code);
+      color: #e2e8f0;
+      font: 12.5px/1.6 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      tab-size: 2;
+    }
+
+    code { font: inherit; white-space: pre; }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: auto;
+      padding: 16px 24px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-muted);
+    }
+
+    .foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .grid.is-single .card--zip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .grid.is-single .card--zip .card-foot {
+      margin-top: 0;
+      padding: 22px 24px;
+      border-top: 0;
+      border-left: 1px solid var(--line);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grid.is-single .card--zip .foot-actions {
+      margin-left: 0;
+    }
+
+    .secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .secondary-link:hover { text-decoration: underline; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    :is(.btn, .secondary-link) svg {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+    }
+
+    .btn-primary {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      border-color: var(--accent-hover);
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn.copied {
+      border-color: #86efac;
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 48px 24px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 20px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+      counter-increment: step;
+    }
+
+    .steps li + li {
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li::before {
+      content: counter(step);
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .settings-panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .settings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-muted);
+    }
+
+    .settings-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .settings-box {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 18px 20px;
+      border: 0;
+      background: var(--code);
+      color: #e2e8f0;
+      font: 12.5px/1.65 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      tab-size: 4;
+      white-space: pre;
+      overflow: auto;
+      resize: vertical;
+    }
+
+    .settings-box:focus-visible {
+      outline-offset: -2px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      padding: 20px 0;
+      color: var(--subtle);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    #toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 2;
+      padding: 10px 15px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .2);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #toast.show { opacity: 1; }
+
+    @media (max-width: 760px) {
+      main { padding: 36px 0 48px; }
+      main > section + section { margin-top: 28px; padding-top: 28px; }
+      .grid,
+      .grid.is-single,
+      .grid.is-single .card--zip { grid-template-columns: 1fr; }
+      .grid.is-single .card--zip .card-foot {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        justify-content: flex-end;
+        padding: 14px 20px;
+      }
+      .toolbar { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 480px) {
+      .container { width: min(var(--container), calc(100% - 32px)); }
+      .topbar-inner { height: 58px; }
+      .top-note { display: none; }
+      main { padding-top: 28px; }
+      .card-head { padding: 18px 18px 12px; }
+      .bundle-files { padding: 0 18px 16px; }
+      pre { padding: 12px 18px; font-size: 12px; }
+      .card-foot,
+      .grid.is-single .card--zip .card-foot { padding: 12px 18px; }
+      .foot-actions { width: 100%; justify-content: flex-end; }
+      .settings-head { padding: 10px 16px; }
+      .settings-box { padding: 14px 16px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#" aria-label="Starial home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Starial</span>
+      </a>
+      <span class="top-note">CSS, JS &amp; starter bundles</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Starial nav by Anish Gharami</h1>
+      <p class="intro-copy">Download starter bundles or copy install tags straight into your project.</p>
+    </section>
+
+    <section aria-label="Available assets">
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filter by asset type"></div>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="grid" id="assets"></div>
+    </section>
+
+    <section aria-labelledby="instructions-title">
+      <div class="section-head">
+        <h2 class="section-title" id="instructions-title">How to use</h2>
+      </div>
+      <ol class="steps">
+        <li>Click the download button</li>
+        <li>Extract the files</li>
+        <li>Add the min files to your project's folder</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="settings-title">
+      <div class="settings-panel">
+        <div class="settings-head">
+          <label class="settings-label" id="settings-title" for="available-settings">Available settings</label>
+          <button class="btn btn-secondary" id="copy-settings" type="button" data-label="Copy settings">Copy settings</button>
+        </div>
+        <textarea id="available-settings" class="settings-box" readonly spellcheck="false" rows="18">const settings = {
+    theme: "dark",                  // "dark", "light", or "plain"
+    breakpoint: 960,                // Switch to mobile menu at this width
+    menuLabel: "Menu",
+    position: "left",               // "static", "top", "left", or "right"
+    openingSpeed: 250,              // Animation speed in milliseconds
+    closingDelay: 250,              // Desktop dropdown closing delay
+    showArrows: true,
+    phoneBtn: "18009997788",        // Leave blank to hide the phone link
+    phoneLabel: "Call Us",
+    locationBtn: "https://www.google.com/maps", // Leave blank to hide location link
+    locationLabel: "Location",
+    closeBtn: false,                // Add a close button for static/top menus
+    closeLabel: "Close",
+    mobileMode: false,              // Always use the mobile menu
+    sticky: false,                  // Keep desktop navigation at the top
+    scrollbarFix: false             // Prevent horizontal scrolling
+};</textarea>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">Starial — lightweight files for your next project.</div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Add assets below.
+    // Supported types:
+    // - "ZIP": downloadable bundle (optional `files: [...]`, `size: "..."`)
+    // - "CSS": stylesheet with copyable <link> tag
+    // - "JavaScript": script with copyable <script defer> tag
+    const assets = [
+      {
+        name: "Starial_Nav",
+        description: "Responsive, lightweight, multi-level dropdown navigation menu.",
+        type: "ZIP",
+        size: "4.2 KB",
+        files: ["index.html", "styles.min.css", "app.min.js"],
+        url: "./assets/Starial_Nav.zip"
+      }
+    ];
+
+    const HTML_ESCAPE_MAP = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    };
+    const HTML_ESCAPE_RE = /[&<>"']/g;
+
+    const ICONS = {
+      download: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5m0 0-3-3m3 3 3-3M3 13.5h10"/></svg>',
+      copy: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg>',
+      check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5"/></svg>',
+      external: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h6v6m0-6-7 7M12.5 10.5V12a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 12V5A1.5 1.5 0 0 1 4 3.5h1.5"/></svg>'
+    };
+
+    const filters = document.querySelector("#filters");
+    const list = document.querySelector("#assets");
+    const count = document.querySelector("#count");
+    const toast = document.querySelector("#toast");
+    const copySettingsBtn = document.querySelector("#copy-settings");
+    const settingsBox = document.querySelector("#available-settings");
+    const copyTimers = new WeakMap();
+    let activeCategory = "All";
+    let toastTimer;
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(HTML_ESCAPE_RE, (ch) => HTML_ESCAPE_MAP[ch]);
+    }
+
+    function getAssetType(asset) {
+      return String(asset.type ?? "").trim() || "Other";
+    }
+
+    function safeUrl(rawUrl) {
+      const value = String(rawUrl ?? "").trim();
+      if (!value) return "";
+      try {
+        const parsed = new URL(value, window.location.href);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:" || parsed.protocol === "file:") {
+          return value;
+        }
+      } catch {
+        return "";
+      }
+      return "";
+    }
+
+    function getDownloadName(asset) {
+      const url = String(asset.url ?? "").trim().split(/[?#]/)[0];
+      const base = url.split("/").pop();
+      return base || `${String(asset.name ?? "asset").trim() || "asset"}.zip`;
+    }
+
+    function installTag(asset) {
+      const href = escapeHTML(safeUrl(asset.url));
+      const type = getAssetType(asset).toLowerCase();
+      if (type === "css") {
+        return `<link rel="stylesheet" href="${href}">`;
+      }
+      if (type === "zip") {
+        const fileName = escapeHTML(getDownloadName(asset));
+        return `<a href="${href}" download="${fileName}">Download ${escapeHTML(asset.name ?? "bundle")}</a>`;
+      }
+      return `<script src="${href}" defer><\/script>`;
+    }
+
+    function getCopyPayload(asset) {
+      if (getAssetType(asset).toLowerCase() === "zip") {
+        const href = safeUrl(asset.url);
+        return href ? new URL(href, window.location.href).href : "";
+      }
+      return installTag(asset);
+    }
+
+    function renderFilters() {
+      const categories = ["All", ...new Set(assets.map(getAssetType))];
+      if (!categories.includes(activeCategory)) activeCategory = "All";
+      const showFilters = categories.length > 2;
+      filters.hidden = !showFilters;
+      filters.innerHTML = showFilters
+        ? categories.map((category) => {
+          const safeCategory = escapeHTML(category);
+          return `<button class="filter" type="button" data-category="${safeCategory}" aria-pressed="${category === activeCategory}">${safeCategory}</button>`;
+        }).join("")
+        : "";
+    }
+
+    function renderAssets() {
+      const cards = [];
+      for (let index = 0; index < assets.length; index++) {
+        const asset = assets[index];
+        const type = getAssetType(asset);
+        if (activeCategory !== "All" && type !== activeCategory) continue;
+
+        const name = escapeHTML(asset.name ?? "Untitled asset");
+        const description = escapeHTML(asset.description ?? "");
+        const meta = [
+          asset.version ? `v${escapeHTML(asset.version)}` : "",
+          asset.size ? escapeHTML(asset.size) : ""
+        ].filter(Boolean).join(" · ");
+        const href = safeUrl(asset.url);
+        const isZip = type.toLowerCase() === "zip";
+
+        const body = isZip
+          ? (Array.isArray(asset.files) && asset.files.length
+            ? `<div class="bundle-files"><span class="bundle-label">Includes:</span>${asset.files.map((file) => `<span class="file-chip">${escapeHTML(file)}</span>`).join("")}</div>`
+            : "")
+          : `<pre><code>${escapeHTML(installTag(asset))}</code></pre>`;
+
+        const footer = isZip
+          ? `
+            <div class="card-foot">
+              <div class="foot-actions">
+                ${href ? `<button class="btn btn-secondary" type="button" data-copy="${index}" data-label="Copy link" aria-label="Copy download link for ${name}">${ICONS.copy} Copy link</button>` : ""}
+                ${href ? `<a class="btn btn-primary" href="${escapeHTML(href)}" download="${escapeHTML(getDownloadName(asset))}">${ICONS.download} Download ZIP</a>` : ""}
+              </div>
+            </div>`
+          : `
+            <div class="card-foot">
+              ${href ? `<a class="secondary-link" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">Open file ${ICONS.external}</a>` : ""}
+              <div class="foot-actions">
+                <button class="btn btn-primary" type="button" data-copy="${index}" data-label="Copy install tag" aria-label="Copy install tag for ${name}">${ICONS.copy} Copy install tag</button>
+              </div>
+            </div>`;
+
+        cards.push(`
+          <article class="card${isZip ? " card--zip" : ""}">
+            <div class="card-main">
+              <div class="card-head">
+                <div>
+                  <h2>${name}</h2>
+                  ${description ? `<p class="description">${description}</p>` : ""}
+                </div>
+                <span class="badge">${escapeHTML(type)}${meta ? ` · ${meta}` : ""}</span>
+              </div>
+              ${body}
+            </div>
+            ${footer}
+          </article>`);
+      }
+
+      count.textContent = `${cards.length} ${cards.length === 1 ? "asset" : "assets"}`;
+      list.classList.toggle("is-single", cards.length === 1);
+      list.innerHTML = cards.length
+        ? cards.join("")
+        : `<div class="empty"><strong>No assets yet</strong>Add an asset to the <code>assets</code> list to display it here.</div>`;
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const temporary = document.createElement("textarea");
+      temporary.value = text;
+      temporary.setAttribute("readonly", "");
+      temporary.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none;";
+      document.body.appendChild(temporary);
+      try {
+        temporary.select();
+        const copied = document.execCommand("copy");
+        if (!copied) throw new Error("Clipboard copy was not available.");
+      } finally {
+        temporary.remove();
+      }
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function setCopyButtonState(button, copied) {
+      button.classList.toggle("copied", copied);
+      const label = copied ? "Copied" : (button.dataset.label || "Copy install tag");
+      button.innerHTML = `${copied ? ICONS.check : ICONS.copy} ${escapeHTML(label)}`;
+    }
+
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      const { category } = button.dataset;
+      if (category === activeCategory) return;
+      activeCategory = category;
+      for (const el of filters.querySelectorAll("[data-category]")) {
+        el.setAttribute("aria-pressed", String(el === button));
+      }
+      renderAssets();
+    });
+
+    async function handleCopyClick(button, text, toastMessage) {
+      try {
+        await copyText(text);
+        clearTimeout(copyTimers.get(button));
+        setCopyButtonState(button, true);
+        showToast(toastMessage);
+        copyTimers.set(button, setTimeout(() => {
+          copyTimers.delete(button);
+          setCopyButtonState(button, false);
+        }, 1600));
+      } catch {
+        showToast("Couldn't copy automatically.");
+      }
+    }
+
+    list.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-copy]");
+      if (!button) return;
+      const asset = assets[Number(button.dataset.copy)];
+      if (!asset) return;
+      const payload = getCopyPayload(asset);
+      if (!payload) return;
+      handleCopyClick(
+        button,
+        payload,
+        getAssetType(asset).toLowerCase() === "zip" ? "Download link copied" : "Install tag copied"
+      );
+    });
+
+    copySettingsBtn.innerHTML = `${ICONS.copy} Copy settings`;
+    copySettingsBtn.addEventListener("click", () => {
+      handleCopyClick(copySettingsBtn, settingsBox.value, "Settings copied");
+    });
+
+    renderFilters();
+    renderAssets();
+  </script>
+</body>
+</html>
